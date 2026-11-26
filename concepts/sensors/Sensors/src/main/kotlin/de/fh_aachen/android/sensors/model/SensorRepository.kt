@@ -15,120 +15,120 @@ import androidx.core.content.ContextCompat
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
-import java.lang.ref.WeakReference
+import kotlinx.coroutines.flow.emptyFlow
 
 /*
-Benefits of callbackFlow:
+ * One reading of a three-axis sensor (accelerometer: m/s², gyroscope: rad/s).
+ *  A data class instead of the FloatArray we used before:
+ *   - immutable: nobody can change a value after it was sent (the framework reuses its own
+ *     'values' array for the next event - that is why we copied it, twice),
+ *   - equals compares the content: a StateFlow skips a value equal to the current one, and
+ *     Compose can skip recomposing a block whose reading did not change. With a FloatArray both
+ *     compared references, so every event counted as 'new'.
+ */
+data class SensorReading(val x: Float, val y: Float, val z: Float)
 
-1. Transforms Callbacks into Reactive Streams:
-    Many Android APIs are event-based and use callbacks (e.g., BroadcastReceiver,
-    listeners for UI events, etc.). callbackFlow allows you to capture these callbacks
-    as a reactive Flow, which fits well with Kotlin’s coroutine-based reactive programming approach.
-    Instead of managing callbacks manually, you get a Flow that emits values as they arrive,
-    which simplifies code.
-2. Cold by Design:
-    callbackFlow is cold. It only starts (registers the listener) when you actively collect
-    the Flow, making it ideal for event streams that might otherwise be resource-intensive if
-    started immediately. The block runs in the collector's coroutine context (here Main), and
-    the listener callbacks arrive on the main looper unless you pass a Handler - it is not
-    automatically a background thread.
-3. Automatic Resource Management:
-    With callbackFlow, you can use awaitClose to manage resources automatically. When the
-    Flow collection is canceled (e.g., due to a lifecycle change), awaitClose is triggered,
-    allowing you to clean up resources like receivers, listeners, or subscriptions.
-    This helps prevent memory leaks and resource mismanagement, which are common issues in
-    callback-based APIs.
-4. Error Handling:
-    Exceptions thrown inside callbackFlow are not swallowed, they propagate to the collector
-    (and crash it unless handled). Being a Flow, you handle them with the usual operators
-    like catch { } or retry { }, downstream of the callbackFlow.
-5. Flexible Emission Control:
-    Inside callbackFlow, you can control when and how often values are emitted using trySend.
-    This lets you handle cases where data is intermittent or event-based
-    (like battery level updates). If trySend fails (e.g., due to a closed channel), it won’t
-    throw an exception, making emission control smooth and safe.
-*/
+// What the sensor list shows per sensor.
+data class SensorInfo(val name: String, val vendor: String, val powerMilliAmps: Float)
 
-class SensorRepository(val context: WeakReference<Context>) {
-    private val sensorManager = context.get()
-        ?.getSystemService(Context.SENSOR_SERVICE) as? SensorManager
-        // ?: throw IllegalStateException("SensorManager not available")
+/*
+ * What the ViewModel needs - an interface, not the concrete class, so a test (or a preview)
+ *  can pass a fake that emits made-up readings, as in the models apps (SensorFlow).
+ */
+interface SensorSource {
+    val hasAccelerometer: Boolean
+    val hasGyroscope: Boolean
 
-    private val accelerometer: Sensor? = sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
-    private val gyroscope: Sensor? = sensorManager?.getDefaultSensor(Sensor.TYPE_GYROSCOPE)
+    fun accelerometer(): Flow<SensorReading>
+    fun gyroscope(): Flow<SensorReading>
+    fun batteryPercent(): Flow<Int>
+    fun sensorList(): List<SensorInfo>
+}
 
-    // Is the sensor there at all? An emulator, for example, often has no gyroscope;
-    //  before, the screen then just showed zeros, as if the device lay perfectly still.
-    val hasAccelerometer: Boolean get() = accelerometer != null
-    val hasGyroscope: Boolean get() = gyroscope != null
+/*
+ * Benefits of callbackFlow:
+ *
+ * 1. Transforms callbacks into reactive streams:
+ *    Many Android APIs are event-based and use callbacks (SensorEventListener, BroadcastReceiver,
+ *    ...). callbackFlow turns them into a Flow that emits values as they arrive.
+ * 2. Cold by design:
+ *    It only starts (registers the listener) when you actively collect the Flow, ideal for
+ *    resource-intensive event streams. The block runs in the collector's coroutine context (here
+ *    Main), and the listener callbacks arrive on the main looper unless you pass a Handler - it
+ *    is not automatically a background thread.
+ * 3. Automatic resource management:
+ *    When the collection is cancelled (e.g. the UI stops collecting), awaitClose runs, and we
+ *    unregister the listener or receiver there. No leaks, no sensor running for nobody.
+ * 4. Error handling:
+ *    Exceptions inside callbackFlow propagate to the collector; handle them downstream with the
+ *    usual operators like catch { } or retry { }.
+ * 5. Flexible emission control:
+ *    trySend does not suspend and does not throw if the channel is closed - safe to call from a
+ *    callback.
+ */
+class SensorRepository(private val context: Context) : SensorSource {
 
-    fun startAccelerometerUpdates(): Flow<FloatArray> = sensorFlow(accelerometer)
+    private val sensorManager: SensorManager? = context.getSystemService(SensorManager::class.java)
 
-    fun startGyroscopeUpdates(): Flow<FloatArray> = sensorFlow(gyroscope)
+    private val accelerometerSensor: Sensor? = sensorManager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+    private val gyroscopeSensor: Sensor? = sensorManager?.getDefaultSensor(Sensor.TYPE_GYROSCOPE)
 
-    // One function for any SensorManager sensor - before, accelerometer and gyroscope
-    //  were two identical copies of this callbackFlow.
-    private fun sensorFlow(sensor: Sensor?): Flow<FloatArray> = callbackFlow {
-        var prevData = floatArrayOf(0f, 0f, 0f)
-        val listener = object : SensorEventListener {
-            override fun onSensorChanged(event: SensorEvent?) {
-                event?.let {
-                    if (!prevData.contentEquals(it.values)) {
-                        // The framework reuses the event and its 'values' array, so send a copy;
-                        // the collector may run later, when 'values' already holds newer data.
-                        prevData = it.values.copyOf()
-                        trySend(prevData.copyOf())
-                    }
+    // Is the sensor there at all? An emulator, for example, often has no gyroscope; without this
+    //  the screen would just show zeros, as if the device lay perfectly still.
+    override val hasAccelerometer: Boolean get() = accelerometerSensor != null
+    override val hasGyroscope: Boolean get() = gyroscopeSensor != null
+
+    override fun accelerometer(): Flow<SensorReading> = sensorFlow(accelerometerSensor)
+    override fun gyroscope(): Flow<SensorReading> = sensorFlow(gyroscopeSensor)
+
+    // One function for any three-axis sensor.
+    private fun sensorFlow(sensor: Sensor?): Flow<SensorReading> {
+        val manager = sensorManager ?: return emptyFlow()
+        if (sensor == null) return emptyFlow()          // no sensor: nothing to register, the flow stays silent
+        // A callbackFlow turns a callback-based API ("call me when something happens") into
+        // a Flow ("give me the values one after another"). You need it because Android is full of
+        // callback APIs: SensorEventListener, BroadcastReceiver, LocationCallback.
+        // See below at batteryPercent
+        return callbackFlow {
+            val listener = object : SensorEventListener {
+                override fun onSensorChanged(event: SensorEvent) {
+                    // read the values right away: the framework reuses 'event' and its array
+                    val (x, y, z) = event.values
+                    trySend(SensorReading(x, y, z))
                 }
+                override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
             }
-            override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
-        }
-
-        // register the listener (no sensor: nothing to register, the flow simply stays silent)
-        sensor?.let {
-            sensorManager?.registerListener(listener, it, SensorManager.SENSOR_DELAY_NORMAL)
-        }
-        // ensure the listener is unregistered when the flow is closed
-        awaitClose {
-            sensorManager?.unregisterListener(listener)
+            manager.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_NORMAL)
+            // ensure the listener is unregistered when the flow is closed
+            awaitClose { manager.unregisterListener(listener) }
         }
     }
 
     /*
-    As of API 21 there is a battery manager
-        val batteryManager = context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
-    but you have to poll it
-        while (true) {
-            val level = batteryManager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
-            emit(level)
-            delay(60_000)
-    so we use the 'old' approach via BroadcastReceiver instead.
-    And taking the opportunity to introduce the concept.
+     * The battery level, as a percentage.
+     *  BatteryManager could be polled (getIntProperty(BATTERY_PROPERTY_CAPACITY) plus a delay
+     *  loop); we listen to the ACTION_BATTERY_CHANGED broadcast instead - and introduce the
+     *  BroadcastReceiver on the way. It is a 'sticky' broadcast: the last value is delivered
+     *  immediately on registering, so the screen does not wait for the next change.
      */
-    fun startBatteryUpdates(): Flow<Float> = callbackFlow {
-        val batteryReceiver = object : BroadcastReceiver() {
-            override fun onReceive(context: Context?, intent: Intent?) {
-                // level range is 0..ExtraScale
-                val level = intent?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1
-                val scale = intent?.getIntExtra(BatteryManager.EXTRA_SCALE, -1) ?: -1
-                if (level >= 0 && scale > 0) {
-                    val batteryPct = level * 100 / scale.toFloat()
-                    trySend(batteryPct)
-                }
+    override fun batteryPercent(): Flow<Int> = callbackFlow {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                // the level ranges from 0 to EXTRA_SCALE (usually 100, but not guaranteed)
+                val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
+                val scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1)
+                if (level >= 0 && scale > 0) trySend(level * 100 / scale)
             }
         }
-
-        // register the receiver with the ACTION_BATTERY_CHANGED filter; since Android 14 receivers
-        // registered at runtime declare whether other apps may send to them (system broadcasts
-        // like this one are delivered either way)
-        context.get()?.let {
-            ContextCompat.registerReceiver(it, batteryReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED),
-                ContextCompat.RECEIVER_NOT_EXPORTED)
-        }
-
+        // Since Android 14, receivers registered at runtime say whether other apps may send to
+        //  them (system broadcasts like this one are delivered either way).
+        ContextCompat.registerReceiver(context, receiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED),
+            ContextCompat.RECEIVER_NOT_EXPORTED)
         // ensure the receiver is unregistered when the flow is closed
-        awaitClose { context.get()?.unregisterReceiver(batteryReceiver) }
+        awaitClose { context.unregisterReceiver(receiver) }
     }
 
-    fun getSensorList() = sensorManager?.getSensorList(Sensor.TYPE_ALL) ?: emptyList()
+    override fun sensorList(): List<SensorInfo> =
+        sensorManager?.getSensorList(Sensor.TYPE_ALL).orEmpty()
+            .map { SensorInfo(name = it.name, vendor = it.vendor, powerMilliAmps = it.power) }
 }

@@ -61,6 +61,15 @@ private const val TAG = "PHOTO2"
  */
 @Composable
 fun CameraScreen() {
+    CameraPermissionGate { CameraPreviewWithCapture() }
+}
+
+/*
+ * Shows 'content' only while the CAMERA permission is granted, otherwise a hint with
+ *  'Allow camera' and 'Settings'. Shared by the camera and the scan screen.
+ */
+@Composable
+fun CameraPermissionGate(content: @Composable () -> Unit) {
     val context = LocalContext.current
     var granted by remember { mutableStateOf(isPermissionGranted(Manifest.permission.CAMERA, context)) }
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -75,12 +84,14 @@ fun CameraScreen() {
     }
 
     // ask once when the screen appears (a side effect, so not in the composable body)
+    //
+    // LaunchedEffect(key) runs on entering, and on every key change, here Unit, so once.
     LaunchedEffect(Unit) {
         if (!granted) permissionLauncher.launch(Manifest.permission.CAMERA)
     }
 
     if (granted) {
-        CameraPreviewWithCapture()
+        content()
     } else {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             RoundedRectangle {
@@ -150,11 +161,16 @@ private fun CameraPreviewWithCapture() {
          *  lifecycle per entry) it is the Activity - so the camera kept running after leaving the
          *  screen. Waiting here until the effect is cancelled and unbinding in 'finally' makes the
          *  screen clean up after itself, whatever the navigation does.
+         *
+         *  Only OUR use cases, not unbindAll(): with the scan screen there is a second camera
+         *  user. During the tab change NavDisplay animates, so for a moment both screens are
+         *  composed - the new one binds (after its own unbindAll), then the old one's 'finally'
+         *  runs. An unbindAll() here would switch off the camera of the screen we just went to.
          */
         try {
             awaitCancellation()
         } finally {
-            cameraProvider.unbindAll()
+            cameraProvider.unbind(preview, imageCapture)
             surfaceRequest = null
         }
     }

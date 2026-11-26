@@ -82,6 +82,18 @@ fun PhotoScreen(
     var captureUri by rememberSaveable { mutableStateOf<Uri?>(null) }
 
     // Launcher using TakePicture – it writes into a pre-created URI
+    // old:
+    // start
+    //      startActivityForResult(intent, REQUEST_TAKE_PHOTO)          // a magic number
+    //
+    // somewhere else in the Activity, for ALL results at once
+    //
+    //      override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+    //          if (requestCode == REQUEST_TAKE_PHOTO && resultCode == RESULT_OK) { … }
+    // }
+    //
+    // With rememberLauncherForActivityResult, start and result sit together: the launcher is
+    // declared with its callback, and launcher.launch(uri) starts it.
     val takePictureLauncher =
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.TakePicture()

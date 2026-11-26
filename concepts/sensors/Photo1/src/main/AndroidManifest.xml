@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FirstApp"
         tools:targetApi="31">
+        <!-- Google code scanner: let Play services download the scanner module when the app is
+             installed from the Play Store. Otherwise it is downloaded on first use (the first scan
+             then fails with 'module not available yet', see ScanScreen). -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="barcode_ui" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

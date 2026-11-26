@@ -14,6 +14,7 @@ import androidx.navigation3.runtime.*
 import androidx.navigation3.ui.NavDisplay
 import de.fh_aachen.android.photo2.screens.CameraScreen
 import de.fh_aachen.android.photo2.screens.HomeScreen
+import de.fh_aachen.android.photo2.screens.ScanScreen
 import de.fh_aachen.android.ui_tools.ConceptBackground
 import de.fh_aachen.android.ui_tools.ConceptDestination
 import de.fh_aachen.android.ui_tools.ConceptScaffold
@@ -32,6 +33,7 @@ import kotlinx.serialization.Serializable
 sealed interface Screen : NavKey {
     @Serializable data object Home : Screen
     @Serializable data object Camera : Screen
+    @Serializable data object Scan : Screen
 }
 
 class MainActivity : ComponentActivity() {
@@ -53,6 +55,7 @@ fun Photo2App() {
         destinations = listOf(
             ConceptDestination(Screen.Home, R.drawable.icon_home, stringResource(R.string.nav_home)),
             ConceptDestination(Screen.Camera, R.drawable.icon_camera, stringResource(R.string.nav_camera)),
+            ConceptDestination(Screen.Scan, R.drawable.icon_qr, stringResource(R.string.nav_scan)),
         ),
         selected = backStack.lastOrNull(),
         onSelect = { backStack.navigateToTopLevel(it) },
@@ -70,6 +73,9 @@ fun Photo2App() {
                 }
                 entry<Screen.Camera> {
                     ScreenWithBackground(ConceptBackground.Zoo) { CameraScreen() }
+                }
+                entry<Screen.Scan> {
+                    ScreenWithBackground(ConceptBackground.Garage) { ScanScreen() }
                 }
             }
         )

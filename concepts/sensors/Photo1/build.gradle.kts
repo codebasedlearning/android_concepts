@@ -34,4 +34,7 @@ dependencies {
 
     // Coil 3 (group io.coil-kt.coil3, package coil3); content:// and file URIs work without a network artifact
     implementation(libs.coil.compose)
+
+    // Google code scanner: the scanner screen comes from Play services (no CAMERA permission, no camera code)
+    implementation(libs.play.services.code.scanner)
 }

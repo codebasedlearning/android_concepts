@@ -1,5 +1,8 @@
 // (C) A.Voß, a.voss@fh-aachen.de, info@codebasedlearning.dev
 
+// ~/Library/Android/sdk/emulator/emulator -list-avds
+// ~/Library/Android/sdk/emulator/emulator -avd Medium_Phone -camera-back webcam0 -no-snapshot-load
+
 package de.fh_aachen.android.photo1
 
 import androidx.compose.ui.res.stringResource
@@ -21,10 +24,12 @@ import androidx.navigation3.ui.NavDisplay
 import kotlinx.serialization.Serializable
 import de.fh_aachen.android.photo1.screens.CameraScreen
 import de.fh_aachen.android.photo1.screens.HomeScreen
+import de.fh_aachen.android.photo1.screens.ScanScreen
 
 sealed interface Screen : NavKey {
     @Serializable data object Home : Screen
     @Serializable data object Camera : Screen
+    @Serializable data object Scan : Screen
 }
 
 class MainActivity : ComponentActivity() {
@@ -46,6 +51,7 @@ fun Photo1App() {
         destinations = listOf(
             ConceptDestination(Screen.Home, R.drawable.icon_home, stringResource(R.string.nav_home)),
             ConceptDestination(Screen.Camera, R.drawable.icon_camera, stringResource(R.string.nav_camera)),
+            ConceptDestination(Screen.Scan, R.drawable.icon_qr, stringResource(R.string.nav_scan)),
         ),
         selected = backStack.lastOrNull(),
         onSelect = { backStack.navigateToTopLevel(it) },
@@ -63,6 +69,9 @@ fun Photo1App() {
                 }
                 entry<Screen.Camera> {
                     ScreenWithBackground(ConceptBackground.Zoo) { CameraScreen() }
+                }
+                entry<Screen.Scan> {
+                    ScreenWithBackground(ConceptBackground.Garage) { ScanScreen() }
                 }
             }
         )

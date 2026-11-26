@@ -36,4 +36,6 @@ dependencies {
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.camera.compose)        // CameraXViewfinder; replaces camera-view's PreviewView
+    implementation(libs.androidx.camera.mlkit.vision)   // MlKitAnalyzer: ML Kit as an ImageAnalysis use case
+    implementation(libs.mlkit.barcode.scanning)         // barcode model bundled in the APK (~2-3 MB), no Play services needed
 }

@@ -11,4 +11,8 @@
     <string name="capture_failed">Capture failed: %1$s</string>
     <string name="photo_saved">Photo saved: %1$s</string>
     <string name="needs_android_10">Saving to Photos needs Android 10 or newer.</string>
+    <string name="nav_scan">Scan</string>
+    <string name="scan_point_at_code">Point the camera at a QR code or barcode</string>
+    <string name="scan_result">%1$s · %2$s</string>
+    <string name="scan_open_link">Open link</string>
 </resources>

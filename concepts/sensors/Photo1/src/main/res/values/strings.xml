@@ -12,4 +12,11 @@
     <string name="no_photo_yet">No photo yet - take or pick one.</string>
     <string name="pick_photo">Pick from Photos</string>
     <string name="no_camera_app">No camera app found on this device.</string>
+    <string name="nav_scan">Scan</string>
+    <string name="scan_qr">Scan a code</string>
+    <string name="scan_hint">The scanner comes from Google Play services: no camera permission, no camera code in this app.</string>
+    <string name="scan_result">Scanned (%1$s):</string>
+    <string name="scan_open_link">Open link</string>
+    <string name="scan_cancelled">Scan cancelled.</string>
+    <string name="scan_failed">Scan failed: %1$s</string>
 </resources>
