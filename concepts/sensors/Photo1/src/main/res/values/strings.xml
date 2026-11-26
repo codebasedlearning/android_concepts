@@ -7,7 +7,9 @@
     <string name="capture_to_file">Capture to file</string>
     <string name="capture_to_photos">Capture to Photos</string>
     <string name="needs_android_10">\'Capture to Photos\' needs Android 10 or newer.</string>
-    <string name="last_photo_uri">Last photo URI:</string>
+    <string name="last_photo_uri">Last photo:</string>
     <string name="captured_photo">Captured photo</string>
-    <string name="no_photo_yet">No photo captured yet.</string>
+    <string name="no_photo_yet">No photo yet - take or pick one.</string>
+    <string name="pick_photo">Pick from Photos</string>
+    <string name="no_camera_app">No camera app found on this device.</string>
 </resources>

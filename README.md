@@ -18,7 +18,7 @@ the convention plugin in `build-logic`; all versions live in `gradle/libs.versio
 | `rest` | Rest | Retrofit, OkHttp, Moshi |
 | `database` | Room | Room, DAOs, Flows, transactions |
 | `preferences` | Preferences | DataStore |
-| `sensors` | Sensors, Location, Camera, Photo1, Photo2 | sensors, callbackFlow, location + maps, camera intents, MediaStore, CameraX |
+| `sensors` | Sensors, Location, Photo1, Photo2 | sensors, callbackFlow, location + maps; photos via the camera app (intent, FileProvider, MediaStore, Photo Picker) resp. own camera (CameraX + Compose viewfinder) |
 | `dialogs` | ModalDialog | dialogs, pickers, bottom sheet, snackbar |
 | `testing` | Testing | local unit tests (logic, ViewModel with fakes, coroutines-test), Compose UI tests |
 | `libs` | UiTools | shared UI library (ConceptTheme, standard backgrounds, ConceptScaffold: toolbar + snackbar, widgets, permission helpers) |

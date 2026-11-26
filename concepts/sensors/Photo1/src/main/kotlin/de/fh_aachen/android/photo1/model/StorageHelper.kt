@@ -8,13 +8,13 @@ import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
 import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Locale
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 
-private fun newImageName(): String {
-    val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(System.currentTimeMillis())
-    return "IMG_$timeStamp.jpg"
-}
+// java.time instead of SimpleDateFormat (not thread-safe, legacy); available from API 26 on
+private val imageNameFormat = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")
+
+private fun newImageName(): String = "IMG_${LocalDateTime.now().format(imageNameFormat)}.jpg"
 
 // Variant A: app-specific storage (no permission, deleted with the app), shared via FileProvider
 fun createImageFileInAppStorage(context: Context): File {

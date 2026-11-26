@@ -10,4 +10,5 @@
     <string name="capture">Capture</string>
     <string name="capture_failed">Capture failed: %1$s</string>
     <string name="photo_saved">Photo saved: %1$s</string>
+    <string name="needs_android_10">Saving to Photos needs Android 10 or newer.</string>
 </resources>

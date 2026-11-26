@@ -16,6 +16,12 @@ val mapsApiKey: String = Properties().apply {
     if (file.exists()) file.inputStream().use { load(it) }
 }.getProperty("google_api_key") ?: ""
 
+// Without a key the app builds and runs, but the map stays empty (grey, no tiles) - and the
+// reason only shows up in Logcat ('Authorization failure'). So say it already in the build.
+if (mapsApiKey.isBlank()) {
+    logger.warn("w: Location: no 'google_api_key' in local.properties - the map will stay empty, see local.properties.example")
+}
+
 android {
     namespace = "de.fh_aachen.android.location"
 

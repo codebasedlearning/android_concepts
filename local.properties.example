@@ -3,6 +3,10 @@
 # sdk.dir=...
 # [...]
 
+# Location app (concepts/sensors/Location): Google Maps API key, see the comment in its build.gradle.kts
+# Google Cloud Console: project with billing, 'Maps SDK for Android' enabled, Credentials -> API key
+google_api_key=<your Maps API key>
+
 # MvvmSupabaseApp (database: python_supabase) and MvvmSupabaseSimpleApp (database: its sql/cars.sql)
 # both from project settings → Data API / API Keys; the two apps can share one project
 mobapp_supabase_url=https://<project-ref>.supabase.co

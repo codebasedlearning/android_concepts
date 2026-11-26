@@ -159,7 +159,7 @@ private val locationPermissions = listOf(
     Manifest.permission.ACCESS_COARSE_LOCATION,
 )
 
-// see the Camera app for the single-permission variant
+// see the Permissions app (concepts/permissions) for the single-permission variant
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun PermissionScreen(onPermissionGranted: () -> Unit) {     // reports 'granted' to the host
