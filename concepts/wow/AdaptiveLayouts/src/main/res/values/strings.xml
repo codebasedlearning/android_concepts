@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Adaptive Layouts</string>
+    <string name="nav_inbox">Inbox</string>
+    <string name="nav_gallery">Gallery</string>
+    <string name="nav_window">Window</string>
+
+    <string name="inbox_title">Inbox</string>
+    <string name="inbox_placeholder">Choose a message.\nOn a wide window, list and message are side by side; on a phone, one after the other.</string>
+    <string name="inbox_close">Close</string>
+    <string name="inbox_from">From %1$s</string>
+
+    <string name="gallery_title">Adaptive grid</string>
+    <string name="gallery_text">GridCells.Adaptive(140.dp): as many columns as fit. Resize the window - no library needed for this one.</string>
+
+    <string name="window_title">This window</string>
+    <string name="window_size">Size: %1$d × %2$d dp</string>
+    <string name="window_width_class">Width class: %1$s</string>
+    <string name="window_navigation">Navigation UI: %1$s</string>
+    <string name="window_tabletop">Tabletop posture (foldable half open): %1$s</string>
+    <string name="window_hint">Try it: rotate the device, use split screen, or run a resizable / tablet / foldable emulator and drag the window. The bar becomes a rail, then a drawer; the inbox becomes two panes.</string>
+    <string name="window_rules">Compact (under 600 dp): bottom bar, one pane\nMedium and expanded (600 to 1199 dp): navigation rail, list and detail side by side\nLarge and extra-large (1200 dp and more): permanent drawer</string>
+    <string name="yes">yes</string>
+    <string name="no">no</string>
+</resources>

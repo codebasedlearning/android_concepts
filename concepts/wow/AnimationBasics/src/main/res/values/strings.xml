@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">Animation Basics</string>
+    <string name="zoo_title">Animation zoo</string>
+    <string name="zoo_subtitle">One small example per API. Animations are state, too: change a value, Compose animates towards it.</string>
+
+    <string name="like_title">Values that follow their target</string>
+    <string name="like_text">Tap the heart: size, color and tilt each animate on their own towards the new target. A bouncy spring for the size, the default for the rest.</string>
+    <string name="like_cd">Like</string>
+
+    <string name="visibility_title">Appear and disappear</string>
+    <string name="visibility_text">Content enters and leaves the composition with an animation instead of popping in. Enter and exit are combined with \'+\'.</string>
+    <string name="visibility_show">Show details</string>
+    <string name="visibility_hide">Hide details</string>
+    <string name="visibility_panel">I slid in from the top and faded in at the same time. Tap again and I leave the other way.</string>
+
+    <string name="counter_title">Swap content</string>
+    <string name="counter_text">The old number leaves, the new one arrives - up when counting up, down when counting down. The direction is decided per change.</string>
+
+    <string name="card_title">One transition, many values</string>
+    <string name="card_text">A single state drives corner radius, elevation, color and the arrow\'s rotation - all start and end together, as one transition.</string>
+    <string name="card_tap">Tap me</string>
+    <string name="card_details">The card is a state machine with two states. Every property is a function of the state; the transition animates all of them from the old state to the new one.</string>
+
+    <string name="pulse_title">Forever</string>
+    <string name="pulse_text">An infinite transition never reaches a final target. The value is read in graphicsLayer, so the animation only redraws - it never recomposes.</string>
+
+    <string name="spring_title">Spring vs. tween</string>
+    <string name="spring_text">A tween has a duration and an easing curve. A spring has no duration at all: stiffness and damping decide how it moves - and whether it overshoots.</string>
+    <string name="spring_spring">Spring</string>
+    <string name="spring_tween">Tween</string>
+    <string name="spring_damping">Damping ratio: %1$.2f</string>
+    <string name="spring_stiffness">Stiffness: %1$.0f</string>
+    <string name="spring_duration">Duration: %1$d ms</string>
+    <string name="spring_go">Go</string>
+
+    <string name="drag_title">Drag and let go</string>
+    <string name="drag_text">An Animatable is an animation you control from code: snapTo while dragging, animateTo on release. Grab it again mid-flight - the animation is interrupted, not finished.</string>
+</resources>

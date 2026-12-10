@@ -57,6 +57,7 @@ includeConcepts(
     "rest", "sensors", "database", "models", "preferences",
     "dialogs", "testing",          // [review] new: concepts/testing
     "lifecycle",                   // [review] new: concepts/lifecycle
+    "wow",                         // UI with wow: animations, shared elements, adaptive layouts
     "libs"
 )
 

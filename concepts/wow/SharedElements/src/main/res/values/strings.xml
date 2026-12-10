@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Shared Elements</string>
+    <string name="gallery_title">Places</string>
+    <string name="gallery_subtitle">Tap a card: card, picture and title fly into the detail screen.</string>
+    <string name="slow_motion">Slow motion</string>
+    <string name="back">Back</string>
+    <string name="about">About this place</string>
+</resources>

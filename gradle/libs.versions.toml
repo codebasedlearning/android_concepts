@@ -24,6 +24,8 @@ activityCompose = "1.13.0"
 lifecycle = "2.11.1"
 # [review] navigationCompose (Nav2) removed: all apps use Navigation 3 now
 navigation3 = "1.2.2"
+# Material 3 Adaptive (pane scaffolds, list-detail scene strategy for Navigation 3), for concepts/wow
+material3Adaptive = "1.3.0"
 datastore = "1.3.0"                 # [review] was 1.2.1
 room = "2.8.5"
 appcompat = "1.8.0"
@@ -82,6 +84,11 @@ androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-toolin
 androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
+# bottom bar / navigation rail / drawer, chosen by window size; released together with material3
+androidx-material3-adaptive-navigation-suite = { group = "androidx.compose.material3", name = "material3-adaptive-navigation-suite", version.ref = "material3" }
+androidx-material3-adaptive = { group = "androidx.compose.material3.adaptive", name = "adaptive", version.ref = "material3Adaptive" }
+androidx-material3-adaptive-layout = { group = "androidx.compose.material3.adaptive", name = "adaptive-layout", version.ref = "material3Adaptive" }
+androidx-material3-adaptive-navigation3 = { group = "androidx.compose.material3.adaptive", name = "adaptive-navigation3", version.ref = "material3Adaptive" }
 
 # Navigation
 androidx-navigation3-runtime = { group = "androidx.navigation3", name = "navigation3-runtime", version.ref = "navigation3" }
