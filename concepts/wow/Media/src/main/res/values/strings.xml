@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Media</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_video">Video</string>
+    <string name="open_video">➜ Video</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="restart">Restart</string>
+    <string name="position">%1$s / %2$s</string>
+</resources>

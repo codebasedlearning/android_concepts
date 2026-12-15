@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A classic Android View inside the Glance widget: TextClock updates itself every minute, in the
+  launcher's process - our app does not have to run at all. Glance has no clock of its own, so it
+  embeds this layout with AndroidRemoteViews (see SensorWidget.kt).
+-->
+<TextClock xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:format12Hour="h:mm"
+    android:format24Hour="HH:mm"
+    android:textColor="?android:attr/textColorPrimary"
+    android:textSize="32sp" />

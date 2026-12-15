@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  How the launcher sees the widget.
+   - minWidth/minHeight: the smallest size (dp); targetCell*: the default size in grid cells (API 31+)
+   - initialLayout: shown until Glance has drawn the first time (a layout that comes with Glance)
+   - updatePeriodMillis: how often the system asks for an update - 30 minutes is the minimum.
+     For anything more frequent: WorkManager, or (like the clock here) a view that updates itself.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_description"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="110dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Home Widget</string>
+    <string name="widget_description">Clock, battery and light sensor</string>
+    <string name="title">A widget on the home screen</string>
+    <string name="text">This app\'s real content is its widget: a clock, the battery level and the light sensor - on the home screen, even while the app is not running.</string>
+    <string name="how_to">Add it with the button below, or long-press an empty spot on the home screen → Widgets → Home Widget.</string>
+    <string name="pin">Add widget to home screen</string>
+    <string name="pin_not_supported">This launcher cannot add widgets from an app - please add it by hand.</string>
+    <string name="pin_requested">The launcher asks you where to put it.</string>
+</resources>

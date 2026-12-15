@@ -21,7 +21,7 @@ the convention plugin in `build-logic`; all versions live in `gradle/libs.versio
 | `sensors` | Sensors, Location, Photo1, Photo2 | sensors, callbackFlow, location + maps; photos via the camera app (intent, FileProvider, MediaStore, Photo Picker) resp. own camera (CameraX + Compose viewfinder) |
 | `dialogs` | ModalDialog | dialogs, pickers, bottom sheet, snackbar |
 | `testing` | Testing | local unit tests (logic, ViewModel with fakes, coroutines-test), Compose UI tests |
-| `wow` | AnimationBasics, SharedElements, AdaptiveLayouts | UI with wow: animate*AsState, AnimatedContent, updateTransition, spring vs. tween, Animatable + gestures; shared element transitions with Navigation 3; NavigationSuiteScaffold, list-detail scene strategy, window size classes |
+| `wow` | AnimationBasics, SharedElements, AdaptiveLayouts, Media, HomeWidget | UI with wow: animate*AsState, AnimatedContent, updateTransition, spring vs. tween, Animatable + gestures; shared element transitions with Navigation 3; NavigationSuiteScaffold, list-detail scene strategy, window size classes; video with Media3 (ExoPlayer in a ViewModel, ContentFrame, button state holders); home-screen widget with Glance (state, actions, RemoteViews interop) |
 | `libs` | UiTools | shared UI library (ConceptTheme, standard backgrounds, ConceptScaffold: toolbar + snackbar, widgets, permission helpers) |
 
 The Location app needs a Google Maps API key in `local.properties` (see `local.properties.example`).
