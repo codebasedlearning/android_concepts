@@ -6,10 +6,18 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -18,6 +26,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import de.fh_aachen.android.media.screens.HomeScreen
 import de.fh_aachen.android.media.screens.VideoRoute
+import de.fh_aachen.android.ui_tools.BackgroundImage
 import de.fh_aachen.android.ui_tools.ConceptBackground
 import de.fh_aachen.android.ui_tools.ConceptDestination
 import de.fh_aachen.android.ui_tools.ConceptScaffold
@@ -84,7 +93,15 @@ fun MediaApp() {
                     }
                 }
                 entry<Screen.Video> {
-                    ScreenWithBackground(R.drawable.background_beats) { VideoRoute() }
+                    Box(modifier = Modifier.fillMaxSize(), ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.background_beats),
+                            contentDescription = null,
+                            modifier = Modifier.fillMaxSize().scale(1.5f).offset(y=160.dp),
+                            contentScale = ContentScale.Crop
+                        )
+                        VideoRoute()
+                    }
                 }
             }
         )

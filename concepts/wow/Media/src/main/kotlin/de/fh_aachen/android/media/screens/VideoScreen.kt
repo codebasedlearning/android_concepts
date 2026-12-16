@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,6 +41,7 @@ import de.fh_aachen.android.media.R
 import de.fh_aachen.android.ui_tools.RoundedRectangle
 import de.fh_aachen.android.ui_tools.RoundedRectangleWithText
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 // Stateful: gets the player from the ViewModel and ties it to the lifecycle.
 @Composable
@@ -93,7 +95,7 @@ fun VideoScreen(player: Player, onRestart: () -> Unit) {
                 positionMs = player.currentPosition
                 durationMs = player.duration.coerceAtLeast(0L)     // unknown (negative) until loaded
                 error = player.playerError?.let { "${it.errorCodeName}: ${it.message}" }   // a black screen should say why
-                delay(250)
+                delay(250.milliseconds)
             }
         }
     }
@@ -105,11 +107,11 @@ fun VideoScreen(player: Player, onRestart: () -> Unit) {
      *  leave room at the bottom itself.
      */
     Column(
-        modifier = Modifier.fillMaxSize().padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 112.dp),
+        modifier = Modifier.fillMaxSize().padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 400.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp, alignment = Alignment.Top),
     ) {
-        RoundedRectangleWithText(text = "Media - Video")
+        // RoundedRectangleWithText(text = "Media - Video")
 
         /*
          * SurfaceView or TextureView? ContentFrame uses a SurfaceView by default: the video goes
@@ -122,7 +124,7 @@ fun VideoScreen(player: Player, onRestart: () -> Unit) {
          */
         ContentFrame(
             player = player,
-            modifier = Modifier.fillMaxWidth().weight(1f),
+            modifier = Modifier.fillMaxWidth().weight(1f), //.offset(y= (-150).dp),
             surfaceType = SURFACE_TYPE_TEXTURE_VIEW,
         )
 
